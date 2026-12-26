@@ -11,7 +11,7 @@
             "iconUrl": "https://raw.githubusercontent.com/Zipra1/BLENUSRelay/refs/heads/develop/Icon.svg",
             "versions": {
                 "1.0.1": {
-                    "url": "https://raw.githubusercontent.com/Zipra1/BLENUSRelay/e7f63c2/publish/OpenShock.LocalRelay.module.zip",
+                    "url": "https://raw.githubusercontent.com/Zipra1/BLENUSRelay/refs/heads/develop/publish/OpenShock.LocalRelay.module.zip",
                     "sha256Hash": "4ECB8F109792911B963406F18F0B038E13FDF66D3B8E519FB883E90C6ECBA94C",
                     "changelogUrl": "https://github.com/Zipra1/BLENUSRelay/commits/develop/",
                     "releaseUrl": "https://github.com/Zipra1/BLENUSRelay/releases"

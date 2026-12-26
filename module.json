@@ -12,7 +12,7 @@
             "versions": {
                 "1.0.1": {
                     "url": "https://raw.githubusercontent.com/Zipra1/BLENUSRelay/refs/heads/develop/publish/OpenShock.LocalRelay.module.zip",
-                    "sha256Hash": "9D60601EA8CA5A6162B1FBDACE413C706AA84388DB9CD66A9C5CD308FB511F5E",
+                    "sha256Hash": "4ECB8F109792911B963406F18F0B038E13FDF66D3B8E519FB883E90C6ECBA94C",
                     "changelogUrl": "https://github.com/Zipra1/BLENUSRelay/commits/develop/",
                     "releaseUrl": "https://github.com/Zipra1/BLENUSRelay/releases"
                 }

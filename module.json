@@ -4,15 +4,15 @@
     "author": "Macroplastics",
     "homepage": "https://macroplastics.ca",
     "modules": {
-        "openshock.desktop.modules.macroplastics": {
+        "macroplastics.blenusrelay": {
             "name": "BLE NUS Relay",
             "description": "Relay Openshock messages to BLE NUS devices",
-            "sourceUrl": "https://github.com/Zipra1/smolshock-sw/",
+            "sourceUrl": "https://github.com/Zipra1/BLENUSRelay",
             "iconUrl": "https://raw.githubusercontent.com/Zipra1/BLENUSRelay/refs/heads/develop/Icon.svg",
             "versions": {
                 "1.0.0": {
                     "url": "https://raw.githubusercontent.com/Zipra1/BLENUSRelay/refs/heads/develop/publish/OpenShock.LocalRelay.module.zip",
-                    "sha256Hash": "D1D985BAC651E95B90512712E6DDC97EC4B630C8912715CE3D083DB6D7344337",
+                    "sha256Hash": "E6A218FDF2FF2B51BF34A1810DE4693F6E0D10F6B18C25E219896FC26548A9C6",
                     "changelogUrl": "https://github.com/Zipra1/BLENUSRelay/commits/develop/",
                     "releaseUrl": "https://github.com/Zipra1/BLENUSRelay/releases"
                 }

@@ -13,7 +13,7 @@ using OpenShock.LocalRelay.Services;
 using OpenShock.LocalRelay.Ui.Pages.Dash.Tabs;
 
 [assembly:RequiredPermission(TokenPermissions.Devices_Auth)]
-[assembly:DesktopModule(typeof(LocalRelayModule), "OpenShock.LocalRelay", "Local Relay")]
+[assembly: DesktopModule(typeof(LocalRelayModule), "macroplastics.blenusrelay", "BLE NUS Relay")]
 
 namespace OpenShock.LocalRelay;
 

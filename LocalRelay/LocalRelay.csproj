@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
 
     <PropertyGroup>
-        <OpenShockModuleId>openshock.localrelay</OpenShockModuleId>
+        <OpenShockModuleId>macroplastics.blenusrelay</OpenShockModuleId>
         <SingleProject>true</SingleProject>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>

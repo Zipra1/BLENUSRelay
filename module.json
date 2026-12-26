@@ -1,0 +1,23 @@
+{
+    "name": "Macroplastics Openshock Modules",
+    "id": "macroplastics-estim",
+    "author": "Macroplastics",
+    "homepage": "https://macroplastics.ca",
+    "modules": {
+        "openshock.desktop.modules.macroplastics": {
+            "name": "BLE Shock",
+            "description": "Relay Openshock messages to BLE NUS devices",
+            "sourceUrl": "https://github.com/Zipra1/smolshock-sw/",
+            "iconUrl": "https://raw.githubusercontent.com/Zipra1/smolshock-sw/35ea3c795204f370448e9a3c9ae92d2a68918ce1b63de3c4b40d97cf1a225928/Icon.svg",
+            "versions": {
+                "1.0.0": {
+                    "url": "https://download.openshock.org/desktop_modules/ForzaShock/openshock.desktop.modules.forzashock_1.0.0.zip",
+                    "sha256Hash": "94B1B7B6CAC98EF86B686E3EEA0CC66E5F2204180D8A430B28C75BEB313917E1",
+                    "changelogUrl": "https://github.com/OpenShock/Desktop-Modules/releases/tag/forzashock%2F1.0.0",
+                    "releaseUrl": "https://github.com/OpenShock/Desktop-Modules/releases/tag/forzashock%2F1.0.0"
+                }
+            }
+        }
+    }
+}
+

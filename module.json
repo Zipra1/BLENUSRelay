@@ -12,7 +12,7 @@
             "versions": {
                 "1.0.0": {
                     "url": "https://raw.githubusercontent.com/Zipra1/BLENUSRelay/refs/heads/develop/publish/OpenShock.LocalRelay.module.zip",
-                    "sha256Hash": "94B1B7B6CAC98EF86B686E3EEA0CC66E5F2204180D8A430B28C75BEB313917E1",
+                    "sha256Hash": "D1D985BAC651E95B90512712E6DDC97EC4B630C8912715CE3D083DB6D7344337",
                     "changelogUrl": "https://github.com/OpenShock/Desktop-Modules/releases/tag/forzashock%2F1.0.0",
                     "releaseUrl": "https://github.com/OpenShock/Desktop-Modules/releases/tag/forzashock%2F1.0.0"
                 }

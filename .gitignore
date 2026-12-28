@@ -10,3 +10,6 @@ publish/runtimes
 publish/wwwroot
 publish/*.json
 publish/*.pdb
+publish/publish
+publish/linux
+publish/windows

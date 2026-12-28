@@ -37,6 +37,8 @@ public sealed class FlowManager : IAsyncDisposable
     public IAsyncMinimalEventObservable OnConsoleBufferUpdate => _onConsoleBufferUpdate;
     private readonly AsyncMinimalEvent _onConsoleBufferUpdate = new();
 
+    private readonly NusClient _nusClient;
+
 
     private readonly AsyncUpdatableVariable<WebsocketConnectionState> _state =
         new(WebsocketConnectionState.Disconnected);
@@ -55,7 +57,8 @@ public sealed class FlowManager : IAsyncDisposable
         ILogger<DeviceConnection> deviceConnectionLogger,
         ILogger<SerialPortClient> serialPortClientLogger,
         IOpenShockService openShockService,
-        SerialService serialService)
+        SerialService serialService,
+        NusClient nusClient)
     {
         _config = config;
         _logger = logger;
@@ -63,6 +66,7 @@ public sealed class FlowManager : IAsyncDisposable
         _serialPortClientLogger = serialPortClientLogger;
         _openShockService = openShockService;
         _serialService = serialService;
+        _nusClient = nusClient;
     }
 
     public async Task LoadConfigAndStart()
@@ -242,20 +246,21 @@ public sealed class FlowManager : IAsyncDisposable
         await deviceConnection.InitializeAsync().ConfigureAwait(false);
     }
 
+    public Task SendBleAsync(string input)
+    {
+        return _nusClient.SendTextAsync(String.Concat(input, "\r\n"));
+    }
     private async Task OnControlMessage(ShockerCommandList shockerCommandList)
     {
-        var serialPortClient = SerialPortClient;
-        if (serialPortClient == null) return;
-
-        var transmitTasks = shockerCommandList.Commands.Select(command => serialPortClient.Control(new RfTransmit
+        foreach (var command in shockerCommandList.Commands)
         {
-            Id = command.Id,
-            Intensity = command.Intensity,
-            Model = command.Model,
-            DurationMs = command.Duration,
-            Type = command.Type
-        }));
-        await Task.WhenAll(transmitTasks);
+            var intensity = command.Intensity;
+            var durationMs = command.Duration;
+            var command_type = command.Type;
+            var shocker_id = command.Id;
+            byte[] message = {0x53};
+            await SendBleAsync("awa");
+        }
     }
 
     private IAsyncDisposable? _onConsoleBufferUpdateDisposable = null;

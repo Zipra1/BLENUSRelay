@@ -1,0 +1,100 @@
+@using LucHeart.WebsocketLibrary
+@using OpenShock.Desktop.ModuleBase
+@using OpenShock.Desktop.ModuleBase.Api
+@using OpenShock.LocalRelay.Services
+@using OpenShock.LocalRelay.Ui.Components
+@using InTheHand.Bluetooth
+
+@page "/dash/hub"
+
+<PageContainer MaxWidth="@PageContainer.NarrowWidth">
+
+    @* The page title is the answer to the question you opened the tab to ask. *@
+    <TitleContent>
+        <div class="d-flex align-center gap-4">
+            <span></span>
+            <div>
+                <MudText Typo="Typo.h5">awoo</MudText>
+                <MudText Typo="Typo.body2" Class="mud-text-secondary">hello world</MudText>
+            </div>
+        </div>
+    </TitleContent>
+
+    <ChildContent>
+
+        <SectionCard Icon="@Icons.Material.Filled.Hub" Title="Hub">
+            <HeaderContent>
+                <MudText Typo="Typo.caption" Class="mud-text-secondary">woof</MudText>
+            </HeaderContent>
+            <ChildContent>
+                <MudButton OnClick="ScanAsync" Disabled="@_isScanning">
+                    @(_isScanning ? "Scanning..." : "Scan for BLE devices")
+                </MudButton>
+
+                @foreach (var device in _devices)
+                {
+                    <div class="my-2">
+                        <MudText>@DeviceLabel(device)</MudText>
+                        <MudButton OnClick="@(() => ConnectAsync(device))" Disabled="@Ble.IsConnected">
+                            Connect
+                        </MudButton>
+                    </div>
+                }
+
+                <MudText>@_status</MudText>
+                <MudButton OnClick="SendTest" Disabled="@(!Ble.IsConnected)">
+                    Send test
+                </MudButton>
+            </ChildContent>
+        </SectionCard>
+
+    </ChildContent>
+
+</PageContainer>
+
+@code {
+    [ModuleInject] private NusClient Ble { get; set; } = null!;
+    private IReadOnlyCollection<BluetoothDevice> _devices = Array.Empty<BluetoothDevice>();
+
+    private bool _isScanning;
+    private string _status = "Disconnected";
+
+    private async Task ScanAsync()
+    {
+        _isScanning = true;
+        _status = "Scanning for BLE devices...";
+
+        try
+        {
+            _devices = await Ble.ScanAsync();
+            _status = _devices.Count == 0
+                ? "No devices found."
+                : $"Found {_devices.Count} device(s).";
+        }
+        finally
+        {
+            _isScanning = false;
+        }
+    }
+
+    private async Task ConnectAsync(BluetoothDevice device)
+    {
+        _status = $"Connecting to {DeviceLabel(device)}...";
+        await Ble.ConnectAsync(device);
+        _status = "Connected.";
+    }
+
+    private static string DeviceLabel(BluetoothDevice device)
+    {
+        return string.IsNullOrWhiteSpace(device.Name)
+            ? $"Unnamed device ({device.Id})"
+            : $"{device.Name} ({device.Id})";
+    }
+    private async Task SendTest()
+    {
+        await Ble.SendTextAsync("S99F99\r\n");
+        _status = "Test line sent";
+    }
+}
+
+

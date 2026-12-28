@@ -12,6 +12,7 @@ using OpenShock.LocalRelay.Config;
 using OpenShock.LocalRelay.Services;
 using OpenShock.LocalRelay.Ui.Pages.Dash.Tabs;
 
+
 [assembly:RequiredPermission(TokenPermissions.Devices_Auth)]
 [assembly: DesktopModule(typeof(LocalRelayModule), "macroplastics.blenusrelay", "BLE NUS Relay")]
 
@@ -34,6 +35,12 @@ public class LocalRelayModule : DesktopModuleBase
             Name = "Serial",
             ComponentType = typeof(SerialTab),
             Icon = IconOneOf.FromSvg(Icons.Material.Filled.VoiceChat)
+        },
+        new()
+        {
+            Name = "Bluetooth",
+            ComponentType = typeof(BLETab),
+            Icon = IconOneOf.FromSvg(Icons.Material.Filled.Bluetooth)
         }
     ];
 
@@ -58,6 +65,7 @@ public class LocalRelayModule : DesktopModuleBase
         
         services.AddSingleton<FlowManager>();
         services.AddSingleton<SerialService>();
+        services.AddSingleton<NusClient>();
         
         return services.BuildServiceProvider();
     }   

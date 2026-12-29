@@ -1,0 +1,46 @@
+## Necessary data ##
+
+U         | ascii 'U' for unique. command identifier. 16 bits.
+0x00:0xFF | random number for each command. in the event that the shocker receives a signal and does not transmit back
+            a confirmation, the sender will send another with the same random number. if the shocker receives it twice,
+            it won't shock the user twice.
+0x00:0xFF | id continued
+
+S,V,B     | ascii 'S' (0x53) for shock, 'V' (0x56) for vibrate, 'B' (0x42) for beep. 
+0x00:0xFF | intensity value, 8 bits. i don't think you need any more resolution than that.
+0x00:0xFF | duration value, 16 bits. 20ms resolution, 0x0001 = 20ms, 0x00FF = 5100ms
+0x00:0xFF | ^
+
+## Optional data ##
+
+F (0x46)  | ascii 'F' for frequency, next two bytes are frequency. 16 bits, 1Hz resolution. maximum 65KHz. pain theoretically drops off >20Khz, so this should be fine.
+0x00:0xFF | frequency value
+0x00:0xFF | continued frequency value
+
+## Other commands ##
+
+X (0x58) | ascii 'X' for stop. turn everything off. All data after will be ignored
+
+## Example packet ##
+
+Shock with 50% intensity for 2 seconds, at 140Hz:
+0x55 | Command: Identifier (2 bytes)
+0xE5 | Identifier
+0x4F | Identifier
+0x53 | Command: Shock (3 bytes)
+0x80 | 50% power (128/256)
+0x00 | Duration
+0xC8 | Duration
+0x46 | Command: Frequency (2 bytes)
+0x00 | Frequency
+0x8C | Frequency
+
+Stop immediately:
+0x55 | Command: Identifier (2 bytes)
+0xE5 | Identifier
+0x4F | Identifier
+0x58 | Stop
+...  | Any data after Stop will be ignored.
+
+## Notes ##
+A checksum isn't needed, since BLE already checks the integrity of the packet.

@@ -72,7 +72,7 @@ public sealed class NusClient
 
         var bytes = Encoding.UTF8.GetBytes(text);
 
-        // Start with 20-byte chunks, a conservative size supported by many NUS devices.
+        // 20-byte chunks?
         await _writeLock.WaitAsync();
         try
         {
@@ -83,6 +83,41 @@ public sealed class NusClient
                 Array.Copy(bytes, offset, chunk, 0, count);
 
                 if ((characteristic.Properties & GattCharacteristicProperties.Write) != 0)
+                    await characteristic.WriteValueWithResponseAsync(chunk);
+                else if ((characteristic.Properties &
+                          GattCharacteristicProperties.WriteWithoutResponse) != 0)
+                    await characteristic.WriteValueWithoutResponseAsync(chunk);
+                else
+                    throw new InvalidOperationException("NUS RX does not support writing.");
+
+                offset += count;
+            }
+        }
+        finally
+        {
+            _writeLock.Release();
+        }
+    }
+
+    public async Task SendMemoryStringAsync(MemoryStream input)
+    {
+        var characteristic = _writeCharacteristic
+            ?? throw new InvalidOperationException("Connect to a NUS device first.");
+
+        var bytes = input.ToArray();
+
+        // 20-byte chunks
+        await _writeLock.WaitAsync();
+        try
+        {
+            for (var offset = 0; offset < bytes.Length;)
+            {
+                var count = Math.Min(20, bytes.Length - offset);
+                var chunk = new byte[count];
+                Array.Copy(bytes, offset, chunk, 0, count);
+
+                if ((characteristic.Properties & GattCharacteristicProperties.Write) != 0)
+                    // should do something here. responses are important for verifying the shock was sent.
                     await characteristic.WriteValueWithResponseAsync(chunk);
                 else if ((characteristic.Properties &
                           GattCharacteristicProperties.WriteWithoutResponse) != 0)

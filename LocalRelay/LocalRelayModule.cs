@@ -32,12 +32,6 @@ public class LocalRelayModule : DesktopModuleBase
         },
         new()
         {
-            Name = "Serial",
-            ComponentType = typeof(SerialTab),
-            Icon = IconOneOf.FromSvg(Icons.Material.Filled.VoiceChat)
-        },
-        new()
-        {
             Name = "Bluetooth",
             ComponentType = typeof(BLETab),
             Icon = IconOneOf.FromSvg(Icons.Material.Filled.Bluetooth)

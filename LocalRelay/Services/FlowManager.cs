@@ -8,6 +8,7 @@ using OpenShock.LocalRelay.Models.Serial;
 using OpenShock.MinimalEvents;
 using OpenShock.SDK.CSharp.Updatables;
 using OpenShock.Serialization.Gateway;
+using OpenShock.Serialization.Types;
 using ShockerCommandList = OpenShock.Serialization.Deprecated.DoNotUse.V1.ShockerCommandList;
 
 namespace OpenShock.LocalRelay.Services;
@@ -246,20 +247,49 @@ public sealed class FlowManager : IAsyncDisposable
         await deviceConnection.InitializeAsync().ConfigureAwait(false);
     }
 
-    public Task SendBleAsync(string input)
+    public Task SendBleAsync(MemoryStream input)
     {
-        return _nusClient.SendTextAsync(String.Concat(input, "\r\n"));
+        return _nusClient.SendMemoryStringAsync(input);
     }
     private async Task OnControlMessage(ShockerCommandList shockerCommandList)
     {
         foreach (var command in shockerCommandList.Commands)
         {
-            var intensity = command.Intensity;
-            var durationMs = command.Duration;
-            var command_type = command.Type;
             var shocker_id = command.Id;
-            byte[] message = {0x53};
-            await SendBleAsync("awa");
+
+            byte command_send = 0x56;
+            switch (command.Type)
+            {
+                case ShockerCommandType.Shock:
+                    command_send = 0x53;
+                    break;
+
+                case ShockerCommandType.Vibrate:
+                    command_send = 0x56;
+                    break;
+
+                case ShockerCommandType.Sound:
+                    command_send = 0x42;
+                    break;
+
+                case ShockerCommandType.Stop:
+                    command_send = 0x58;
+                    break;
+            }
+            ushort value = (ushort)Random.Shared.Next(ushort.MinValue, ushort.MaxValue + 1);
+
+            var buffer = new MemoryStream();
+            var writer = new BinaryWriter(buffer);
+
+            writer.Write((byte)0x55);
+            writer.Write(value); // 2 bytes
+
+            writer.Write(command_send); // 1 byte
+            writer.Write(command.Intensity); // 1 byte
+            writer.Write(command.Duration); // 2 bytes
+            writer.Close();
+
+            await SendBleAsync(buffer);
         }
     }
 

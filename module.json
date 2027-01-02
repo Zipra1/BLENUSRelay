@@ -8,7 +8,7 @@
             "name": "BLE NUS Relay",
             "description": "Relay Openshock messages to BLE NUS devices",
             "sourceUrl": "https://github.com/Zipra1/BLENUSRelay",
-            "iconUrl": "https://raw.githubusercontent.com/Zipra1/BLENUSRelay/refs/heads/develop/Icon.svg",
+            "iconUrl": "https://github.com/Zipra1/BLENUSRelay/blob/develop/LocalRelay/Resources/LocalRelay-Icon.png?raw=true",
             "versions": {
                 "1.0.1": {
                     "url": "https://raw.githubusercontent.com/Zipra1/BLENUSRelay/refs/heads/develop/publish/OpenShock.LocalRelay.module.zip",

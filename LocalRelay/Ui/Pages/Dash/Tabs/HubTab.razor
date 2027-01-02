@@ -28,7 +28,7 @@
             </HeaderContent>
             <ChildContent>
                 <LabeledRow Label="Relayed hub"
-                            Description="The hub this machine pretends to be. Its commands get forwarded to the serial device.">
+                            Description="The hub this machine pretends to be. Its commands get forwarded to bluetooth devices.">
                     <MudSelect T="Guid" Dense="true" Margin="Margin.Dense" Variant="Variant.Outlined"
                                Style="width: 240px;" @bind-Value="_selectedDevice"
                                @bind-Value:after="SelectedDeviceChanged">

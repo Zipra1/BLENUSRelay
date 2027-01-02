@@ -1,4 +1,16 @@
+###########
+## Setup ##
+###########
+
+Command (Computer) : DeviceType;
+Response (Shocker) : MPE:11; | MODEL:PROTOCOL VERSION
+
+This imitates Lovense's protocol (also NUS?) to make it easier on software developers who have already made their BLE NUS implementation always send "DeviceType;" to identify devices.
+The computer should always send the command DeviceType; and wait a moment for a response before sending any actual data.
+
+####################
 ## Necessary data ##
+####################
 
 U         | ascii 'U' for unique. command identifier. 16 bits.
 0x00:0xFF | random number for each command. in the event that the shocker receives a signal and does not transmit back
@@ -11,17 +23,23 @@ S,V,B     | ascii 'S' (0x53) for shock, 'V' (0x56) for vibrate, 'B' (0x42) for b
 0x00:0xFF | duration value, 16 bits. 20ms resolution, 0x0001 = 20ms, 0x00FF = 5100ms
 0x00:0xFF | ^
 
+###################
 ## Optional data ##
+###################
 
 F (0x46)  | ascii 'F' for frequency, next two bytes are frequency. 16 bits, 1Hz resolution. maximum 65KHz. pain theoretically drops off >20Khz, so this should be fine.
 0x00:0xFF | frequency value
 0x00:0xFF | continued frequency value
 
+####################
 ## Other commands ##
+####################
 
 X (0x58) | ascii 'X' for stop. turn everything off. All data after will be ignored
 
+####################
 ## Example packet ##
+####################
 
 Shock with 50% intensity for 2 seconds, at 140Hz:
 0x55 | Command: Identifier (2 bytes)
@@ -42,5 +60,8 @@ Stop immediately:
 0x58 | Stop
 ...  | Any data after Stop will be ignored.
 
+###########
 ## Notes ##
-A checksum isn't needed, since BLE already checks the integrity of the packet.
+###########
+
+A checksum isn't needed, since BLE already checks the integrity of the packet. A way to re-send failed packets might be necessary, check!

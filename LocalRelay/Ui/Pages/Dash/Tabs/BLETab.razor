@@ -24,7 +24,7 @@
     </TitleContent>
 
     <HeaderContent>
-        <MudButton OnClick="ScanAsync" Variant="Variant.Filled" StartIcon="@Icons.Material.Filled.Scanner"
+        <MudButton OnClick="ScanAsync" Variant="Variant.Filled" StartIcon="@Icons.Material.Filled.BluetoothSearching"
                    Color="Color.Primary" Disabled="@_isScanning">
             @(_isScanning ? "Scanning..." : "Scan for BLE devices")
         </MudButton>
